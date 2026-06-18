@@ -25,9 +25,9 @@ const treeData = {
       children: [
         { name: '__pycache__' },
         { name: 'RESUME_WORKFLOW.md' },
-        { name: 'generate_pdf.py', color: '#ecc94b' },
-        { name: 'verify_ats.py', color: '#ecc94b' },
-        { name: 'verify_pdf.py', color: '#ecc94b' },
+        { name: 'generate_pdf.py', color: '#F4721E' },
+        { name: 'verify_ats.py', color: '#F4721E' },
+        { name: 'verify_pdf.py', color: '#F4721E' },
       ],
     },
     { name: 'AGENTS.md' },
@@ -42,7 +42,7 @@ const TreeNode = ({ node }: { node: any }) => {
       <div className="tree-node-content">
         <div 
           className="tree-node-box"
-          style={{ color: node.color || '#e2e8f0' }}
+          style={{ color: node.color || '#e9d9ca' }}
         >
           {node.name}
         </div>

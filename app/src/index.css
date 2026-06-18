@@ -1,9 +1,9 @@
 :root {
-  --bg-color: #0f111a;
-  --node-bg: #1e2233;
-  --node-border: #3b4252;
-  --node-text: #e2e8f0;
-  --line-color: #2d3748;
+  --bg-color: #1A1A1A;
+  --node-bg: #1A1A1A;
+  --node-border: #7c6d5e;
+  --node-text: #e9d9ca;
+  --line-color: #e9d9ca;
 }
 
 * {
@@ -73,7 +73,8 @@ body {
 .tree-node-box:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4);
-  border-color: #4c566a;
+  border-color: #f4721e;
+  background: #3c2f26;
 }
 
 /* Connector Lines using Flex and Borders */
