@@ -4,9 +4,10 @@ import './index.css';
 const treeData = {
   name: 'Resume-ATS',
   children: [
-    { name: '_Export' },
+    { name: '_Export', stagger: 'top' },
     {
       name: 'directives',
+      stagger: 'top',
       children: [
         { name: 'ats-html-to-pdf' },
         { name: 'karpathy-guidelines' },
@@ -22,6 +23,7 @@ const treeData = {
     },
     {
       name: 'execution',
+      stagger: 'bottom',
       children: [
         { name: '__pycache__' },
         { name: 'RESUME_WORKFLOW.md' },
@@ -30,7 +32,7 @@ const treeData = {
         { name: 'verify_pdf.py', color: '#F4721E' },
       ],
     },
-    { name: 'AGENTS.md' },
+    { name: 'AGENTS.md', stagger: 'top' },
   ],
 };
 
@@ -43,6 +45,7 @@ const TreeNode = ({ node }: { node: any }) => {
         <div 
           className="tree-node-box"
           style={{ color: node.color || '#e9d9ca' }}
+          title={node.name}
         >
           {node.name}
         </div>
@@ -50,7 +53,7 @@ const TreeNode = ({ node }: { node: any }) => {
       {hasChildren && (
         <div className="tree-node-children">
           {node.children.map((child: any, idx: number) => (
-            <div className="tree-node-child-wrapper" key={idx}>
+            <div className={`tree-node-child-wrapper ${child.stagger === 'bottom' ? 'force-bottom' : child.stagger === 'top' ? 'force-top' : ''}`.trim()} key={idx}>
               <TreeNode node={child} />
             </div>
           ))}

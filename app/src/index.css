@@ -36,18 +36,19 @@ body {
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 40px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 40px;
   overflow: auto;
 }
 
 .tree-wrapper {
-  padding-left: 50px;
+  /* Wrapper for the entire tree */
 }
 
 .tree-node-container {
   display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
@@ -64,10 +65,21 @@ body {
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.5px;
-  white-space: nowrap;
+  white-space: normal;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
   cursor: default;
+  
+  /* Text Truncation to 2 lines */
+  max-width: 120px;
+  min-width: 100px;
+  height: 54px; /* fixed height */
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: center;
 }
 
 .tree-node-box:hover {
@@ -80,60 +92,87 @@ body {
 /* Connector Lines using Flex and Borders */
 .tree-node-children {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: center;
   position: relative;
-  margin-left: 60px; /* Space for the horizontal connecting line */
+  margin-top: 40px; /* Space for the vertical line from parent */
 }
 
-/* Horizontal line coming out of the parent node to the children container */
+/* Vertical line coming out of the bottom of parent node */
 .tree-node-children::before {
   content: '';
   position: absolute;
-  left: -60px;
-  top: 50%;
-  width: 40px;
-  height: 1px;
+  top: -40px;
+  left: 50%;
+  width: 1px;
+  height: 40px;
   background-color: var(--line-color);
+  transform: translateX(-50%);
 }
 
 .tree-node-child-wrapper {
   position: relative;
-  padding: 12px 0;
+  padding: 0 8px; /* Horizontal spacing between siblings */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* Horizontal line connecting to each child node */
-.tree-node-child-wrapper::before {
+/* Horizontal line connecting all children across the top */
+.tree-node-child-wrapper::after {
   content: '';
   position: absolute;
-  left: -20px;
-  top: 50%;
-  width: 20px;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 1px;
   background-color: var(--line-color);
 }
 
-/* Vertical line connecting all children */
-.tree-node-child-wrapper::after {
-  content: '';
-  position: absolute;
-  left: -20px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background-color: var(--line-color);
-}
-
-/* Adjust vertical line for the first child */
+/* Adjust horizontal line for the first child */
 .tree-node-child-wrapper:first-child::after {
-  top: 50%;
+  left: 50%;
 }
 
-/* Adjust vertical line for the last child */
+/* Adjust horizontal line for the last child */
 .tree-node-child-wrapper:last-child::after {
-  bottom: 50%;
+  right: 50%;
 }
 
 /* Handle case where there's only one child */
 .tree-node-child-wrapper:first-child:last-child::after {
   display: none;
+}
+
+/* Vertical line dropping into each child node */
+.tree-node-child-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 20px;
+  background-color: var(--line-color);
+  transform: translateX(-50%);
+}
+
+/* STAGGERED LAYOUT (2 LEVELS) */
+
+/* Level 1 (Odd items) */
+.tree-node-child-wrapper,
+.tree-node-children .tree-node-child-wrapper.force-top {
+  padding-top: 20px; /* default stem */
+}
+.tree-node-children .tree-node-child-wrapper.force-top::before {
+  height: 20px;
+}
+
+/* Level 2 (Even items) */
+.tree-node-child-wrapper:nth-child(even),
+.tree-node-children .tree-node-child-wrapper.force-bottom {
+  padding-top: 70px; 
+}
+.tree-node-child-wrapper:nth-child(even)::before,
+.tree-node-children .tree-node-child-wrapper.force-bottom::before {
+  height: 70px;
 }
